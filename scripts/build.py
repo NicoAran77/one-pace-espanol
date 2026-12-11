@@ -96,6 +96,7 @@ def norm(text):
 ARC_BY_NORM = {norm(k): v for k, v in ARCS.items()}
 ARC_BY_NORM["thetrialsofkobymeppo"] = "COVER_KOBYMEPPO"
 ARC_BY_NORM["whiskeypeak"] = "WH"
+ARC_BY_NORM["davybackfight"] = "LR"
 
 
 def fetch(url, attempts=3):
@@ -483,7 +484,7 @@ def merge_videos(arl_meta, arl_streams, fedew_meta, fedew_streams, current, titl
     return videos, torrents
 
 
-def torrent_streams(entries, current, spanish, english, old_english=None):
+def torrent_streams(entries, current, spanish, english, old_english=None, own=False):
     """Los subtitulos propios siguen la edicion actual: solo van con torrents actuales."""
     unique = {}
     for s in entries:
@@ -500,7 +501,9 @@ def torrent_streams(entries, current, spanish, english, old_english=None):
             # Los ingleses del addon de arl traen creditos y avisos que tapan la imagen:
             # se usan los propios, ya filtrados.
             subs = spanish + english
-            if spanish:
+            if spanish and own:
+                note = "Español (traducción propia del inglés): elige «Español»"
+            elif spanish:
                 note = "Español: elige «Español» en subtítulos"
             else:
                 note = "Aún sin español: subtítulos en inglés" if subs else "Aún sin español"
@@ -529,6 +532,30 @@ def http_stream(item, label, group):
         "url": f"https://pixeldrain.net/api/file/{item['id']}",
         "behaviorHints": {"bingeGroup": group},
     }
+
+
+def translation_path(out, vid):
+    return os.path.join(out, "traducciones", f"{vid}_es-419.srt")
+
+
+def own_translation(out, vid, events):
+    """Traduccion propia (traducciones/<id>_es-419.srt) con los tiempos del ingles actual.
+
+    Solo se usa si tiene un bloque por cada linea inglesa: si el ingles cambio, se descarta.
+    """
+    path = translation_path(out, vid)
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8-sig") as f:
+        raw = f.read().replace("\r", "").strip()
+    texts = []
+    for block in re.split(r"\n\s*\n", raw):
+        lines = block.split("\n")
+        if len(lines) >= 3 and "-->" in lines[1]:
+            texts.append("\n".join(lines[2:]).strip())
+    if len(texts) != len(events) or not all(texts):
+        return None
+    return [(start, end, text) for (start, end, _), text in zip(events, texts)]
 
 
 def write_json(root, rel, data):
@@ -561,7 +588,7 @@ def main(subs_repo, out):
         shutil.rmtree(os.path.join(out, folder), ignore_errors=True)
     os.makedirs(os.path.join(out, "subs"))
 
-    published, report = [], {"desincronizados": [], "sin_referencia": [], "sin_video": [], "solo_ingles": [], "sin_ingles": []}
+    published, report = [], {"traducidos": [], "traduccion_desfasada": [], "desincronizados": [], "sin_referencia": [], "sin_video": [], "solo_ingles": [], "sin_ingles": []}
     with_es = with_pixeldrain = 0
     for vid, video in videos.items():
         subtitles = []
@@ -586,8 +613,8 @@ def main(subs_repo, out):
 
         # Los subtitulos propios solo se ofrecen con un torrent de la edicion actual.
         fresh_torrent = any(s["infoHash"].lower() in current for s in torrents.get(vid, []))
-        has_spanish = (bool(subtitles) and fresh_torrent) or vid in pixeldrain["sub"]
         english_subs = []
+        own = False
         en_path = es_files.get(vid, {}).get("en")
         if en_path:
             events = parse_ass(en_path)
@@ -595,6 +622,17 @@ def main(subs_repo, out):
                 with open(os.path.join(out, "subs", f"{vid}_en.srt"), "w", encoding="utf-8", newline="\n") as f:
                     f.write(to_srt(events))
                 english_subs = [{"id": f"{vid}_en", "lang": "eng", "url": f"{BASE_URL}/subs/{vid}_en.srt"}]
+                # Sin subtitulos oficiales en espanol: traduccion propia del ingles, con sus tiempos.
+                if not subtitles:
+                    translated = own_translation(out, vid, events)
+                    if translated:
+                        with open(os.path.join(out, "subs", f"{vid}_es-419-traduccion.srt"), "w", encoding="utf-8", newline="\n") as f:
+                            f.write(to_srt(translated))
+                        subtitles = [{"id": f"{vid}_traduccion", "lang": "spa", "url": f"{BASE_URL}/subs/{vid}_es-419-traduccion.srt"}]
+                        own = True
+                        report["traducidos"].append(vid)
+                    elif os.path.exists(translation_path(out, vid)):
+                        report["traduccion_desfasada"].append(vid)
 
         # Los torrents antiguos usan los ingleses de arl: se copian limpios de creditos.
         old_english = None
@@ -610,7 +648,8 @@ def main(subs_repo, out):
                     with open(os.path.join(out, "subs", f"{vid}_en_antiguo.srt"), "w", encoding="utf-8", newline="\n") as f:
                         f.write(cleaned)
                     old_english = [{"id": f"{vid}_en_antiguo", "lang": "eng", "url": f"{BASE_URL}/subs/{vid}_en_antiguo.srt"}]
-        streams = torrent_streams(torrents.get(vid, []), current, subtitles, english_subs, old_english)
+        has_spanish = (bool(subtitles) and fresh_torrent) or vid in pixeldrain["sub"]
+        streams = torrent_streams(torrents.get(vid, []), current, subtitles, english_subs, old_english, own)
         if vid in pixeldrain["sub"]:
             streams.append(http_stream(pixeldrain["sub"][vid], "Subtítulos latinos incluidos en el video", "onepace-es-sub"))
         if vid in pixeldrain["dub"]:
@@ -674,7 +713,7 @@ def main(subs_repo, out):
     write_json(out, "catalog/series/onepace-es.json", {"metas": [
         {k: meta[k] for k in ("id", "type", "name", "poster", "background", "logo", "description", "genres")}]})
     write_json(out, "manifest.json", {
-        "id": "io.github.nicoaran77.onepace.es", "version": "1.3.3",
+        "id": "io.github.nicoaran77.onepace.es", "version": "1.4.0",
         "name": "One Pace en español",
         "description": "One Pace por sagas, con subtítulos oficiales en español y doblaje latino cuando existen. "
                        "Ve a Descubrir → Series → One Pace en español.",

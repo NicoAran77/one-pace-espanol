@@ -30,7 +30,7 @@ La serie aparece en **Descubrir → Series → One Pace en español**, con una t
 - **Torrent:** elige «Español» en el menú de subtítulos. Algunos videos traen además pistas de audio y subtítulos propios.
 - **Pixeldrain, subtítulos:** el video ya trae los subtítulos latinos. Puede tener límite diario.
 - **Pixeldrain, doblaje:** doblaje latino, solo en los episodios que lo tienen.
-- **Episodios aún sin español:** se incluyen con subtítulos en inglés para poder ver la serie seguida.
+- **Episodios sin subtítulos oficiales en español:** llevan una traducción propia del inglés («Español (traducción propia del inglés)»), guardada en `traducciones/`. Cuando One Pace publique los oficiales, se usan esos. Los que tampoco tienen texto en inglés se incluyen con subtítulos en inglés dentro del video.
 
 Los subtítulos externos del addon (español e inglés) se publican sin créditos, avisos ni karaoke, para que no tapen la imagen. Los que vienen dentro del video (Pixeldrain o las pistas propias del torrent) no se pueden limpiar.
 
