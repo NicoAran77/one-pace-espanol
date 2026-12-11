@@ -654,7 +654,8 @@ def main(subs_repo, out):
             streams.append(http_stream(pixeldrain["sub"][vid], "Subtítulos latinos incluidos en el video", "onepace-es-sub"))
         if vid in pixeldrain["dub"]:
             streams.append(http_stream(pixeldrain["dub"][vid], "Doblaje latino", "onepace-es-dub"))
-        if not has_spanish and vid in pixeldrain["en"]:
+        # La traduccion propia solo va en el torrent: el video en ingles sigue siendo una opcion.
+        if (not has_spanish or own) and vid in pixeldrain["en"]:
             streams.append(http_stream(pixeldrain["en"][vid], "Aún sin español: subtítulos en inglés incluidos en el video", "onepace-en-sub"))
         if streams and not has_spanish:
             report["solo_ingles"].append(vid)
