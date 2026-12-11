@@ -4,10 +4,10 @@
   "con_pixeldrain": 407,
   "pixeldrain_sub": 402,
   "pixeldrain_dub": 52,
-  "listas_sub": 7,
-  "listas_dub": 2,
+  "listas_sub": 12,
+  "listas_dub": 8,
   "listas_en": 0,
-  "pixeldrain_reutilizados": 482,
+  "pixeldrain_reutilizados": 444,
   "torrents_site": 273,
   "desincronizados": [
     "RO_4 es-419: 0.29",
@@ -25,7 +25,7 @@
     "FI_1 es-419: 0.32",
     "FI_2 es-419: 0.31",
     "FI_3 es-419: 0.29",
-    "WA_2 es-419: 0.26",
+    "WA_2 es-419: 0.21",
     "WA_3 es-419: 0.19",
     "WA_4 es-419: 0.15"
   ],
