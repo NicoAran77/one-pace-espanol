@@ -713,7 +713,7 @@ def main(subs_repo, out):
     write_json(out, "catalog/series/onepace-es.json", {"metas": [
         {k: meta[k] for k in ("id", "type", "name", "poster", "background", "logo", "description", "genres")}]})
     write_json(out, "manifest.json", {
-        "id": "io.github.nicoaran77.onepace.es", "version": "1.4.0",
+        "id": "io.github.nicoaran77.onepace.es", "version": "1.4.1",
         "name": "One Pace en español",
         "description": "One Pace por sagas, con subtítulos oficiales en español y doblaje latino cuando existen. "
                        "Ve a Descubrir → Series → One Pace en español.",

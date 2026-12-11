@@ -42,7 +42,7 @@ antes de que nos hundan!
 
 11
 00:02:49,150 --> 00:02:51,610
-¡Puño de Vapor!
+¡Steam Knuckle!
 
 12
 00:03:09,090 --> 00:03:10,840
@@ -90,7 +90,7 @@ de los Pacifista
 
 22
 00:03:46,240 --> 00:03:53,050
-Cinco Ancianos
+Gorosei
 
 23
 00:03:46,240 --> 00:03:53,050
@@ -191,7 +191,7 @@ de entre todas las personas...
 
 46
 00:05:00,490 --> 00:05:03,370
-Joya Sagrada Yasakani.
+Yasakani no Magatama.
 
 47
 00:05:12,380 --> 00:05:13,710
@@ -777,11 +777,11 @@ Ya estás prácticamente muerto.
 
 189
 00:18:04,270 --> 00:18:06,730
-Sabueso Infernal
+Meigo
 
 190
 00:18:04,980 --> 00:18:06,730
-¡Sabueso Infernal!
+¡Meigo!
 
 191
 00:18:10,690 --> 00:18:13,860
@@ -1058,11 +1058,11 @@ fuera de lo que exige mi misión.
 
 257
 00:25:36,180 --> 00:25:39,350
-¡Rayo...
+¡Radical...
 
 258
 00:25:40,810 --> 00:25:43,310
-...Radi...
+...Be...
 
 259
 00:25:44,440 --> 00:25:45,770

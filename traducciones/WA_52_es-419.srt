@@ -21,7 +21,7 @@ El juramento de una kunoichi
 
 6
 00:01:43,250 --> 00:01:45,000
-¿¡Por qué no mencionaron a "Pierna Negra"!?
+¿¡Por qué no mencionaron a "Kuro Ashi"!?
 
 7
 00:01:45,000 --> 00:01:45,840
@@ -74,7 +74,7 @@ Fourtricks-sama...
 
 19
 00:02:16,370 --> 00:02:18,830
-HEADLINER HAMLET
+SHINUCHI HAMLET
 PIRATAS BESTIA
 (SMILE DE JIRAFA)
 
@@ -93,7 +93,7 @@ Los verdaderamente fuertes guardan silencio.
 
 23
 00:02:25,500 --> 00:02:28,210
-HEADLINER FOURTRICKS
+SHINUCHI FOURTRICKS
 PIRATAS BESTIA
 (SMILE DE GALLINA)
 
@@ -341,7 +341,7 @@ puedo sintetizar montones de medicina!
 
 82
 00:07:51,450 --> 00:07:54,160
-¡Y de todos, lo tiene una Estrella Principal!
+¡Y de todos, lo tiene un Ookanban!
 
 83
 00:07:54,160 --> 00:07:56,410
@@ -446,7 +446,7 @@ de todo el mundo!
 
 106
 00:09:48,530 --> 00:09:51,280
-Ah, ¿del Ogro de Hielo?
+Ah, ¿del Koori Oni?
 
 107
 00:09:51,280 --> 00:09:55,280
@@ -464,7 +464,7 @@ una muerte brutal...
 
 110
 00:09:58,120 --> 00:09:59,500
-...¿contra el Ogro de Hielo?
+...¿contra el Koori Oni?
 
 111
 00:10:03,330 --> 00:10:05,580
@@ -522,7 +522,7 @@ morir!
 
 124
 00:10:51,800 --> 00:10:54,590
-¡Ogro de hielo...
+¡Koori Oni...
 
 125
 00:10:54,590 --> 00:10:58,050
@@ -1167,7 +1167,7 @@ Pero, espera...
 
 278
 00:22:09,770 --> 00:22:11,480
-¡Lethal Green Star!
+¡Hissatsu: Midori Boshi!
 
 279
 00:22:12,480 --> 00:22:13,690

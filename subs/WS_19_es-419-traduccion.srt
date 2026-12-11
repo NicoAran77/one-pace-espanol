@@ -432,7 +432,7 @@ Así que solo hay un lugar al que puedo apuntar, ¿eh?
 
 104
 00:08:37,000 --> 00:08:41,040
-¡Rayo de Ramen!
+¡Ramen Beam!
 
 105
 00:08:49,930 --> 00:08:52,430
@@ -653,12 +653,12 @@ Gomu Gomu no...
 
 157
 00:12:25,310 --> 00:12:27,020
-Trescientas Libras...
+Sanbyaku Pound...
 
 158
 00:12:27,020 --> 00:12:28,440
--¡...Cañón!
--¡...Cañón!
+-¡...Hou!
+-¡...Hou!
 
 159
 00:12:28,440 --> 00:12:29,270
@@ -1040,7 +1040,7 @@ puede ser rebanado en pedazos.
 
 249
 00:17:23,650 --> 00:17:27,320
-Nitoryu Iai...
+Nitouryuu Iai...
 
 250
 00:17:36,660 --> 00:17:38,410
@@ -1331,23 +1331,23 @@ más allá de donde estás!
 
 317
 00:22:36,380 --> 00:22:38,090
-Ave en Ángulo Recto:
+Chokkaku Hichou:
 
 318
 00:22:38,550 --> 00:22:39,960
-Santoryu:
+Santouryuu:
 
 319
 00:22:39,960 --> 00:22:41,380
-¡Demonio Toro...!
+¡Gyuuki...!
 
 320
 00:22:46,470 --> 00:22:47,600
-Fénix...
+Bone...
 
 321
 00:22:47,600 --> 00:22:49,430
-¡...de Hueso!
+¡Taihou!
 
 322
 00:23:06,030 --> 00:23:07,530
@@ -1355,7 +1355,7 @@ Fénix...
 
 323
 00:23:07,870 --> 00:23:09,240
-¡...Garras Valientes!
+¡...Yuuzume!
 
 324
 00:23:25,050 --> 00:23:26,340

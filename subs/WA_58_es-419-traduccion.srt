@@ -25,7 +25,7 @@ su voz por toda la isla?
 
 6
 00:01:48,130 --> 00:01:49,840
-Pierna Negra...
+Kuro Ashi...
 
 7
 00:01:49,840 --> 00:01:53,260
@@ -38,7 +38,7 @@ Estamos todos listos...
 
 9
 00:01:58,060 --> 00:02:04,150
-HYOUGOROU, DE LA FLOR
+HANA NO HYOUGOROU
 
 10
 00:01:58,430 --> 00:02:01,430
@@ -377,7 +377,7 @@ Mi corazón...
 90
 00:06:47,300 --> 00:06:52,140
 ¡No querría lastimar a una dama,
-así que mi Haki de Armadura se debilita!
+así que mi Busoshoku Haki se debilita!
 
 91
 00:06:53,020 --> 00:06:54,390
@@ -501,7 +501,7 @@ ganando esta pelea!
 
 119
 00:08:57,850 --> 00:08:59,640
-¡Vuelve aquí, Pierna Negra!
+¡Vuelve aquí, Kuro Ashi!
 
 120
 00:08:59,640 --> 00:09:01,650
@@ -740,7 +740,7 @@ a Momonosuke-sama fuera de su vista!
 
 176
 00:12:07,000 --> 00:12:10,500
-¿Los samuráis de las Vainas Rojas
+¿Los samuráis de los Akazaya
 siguen en el tesoro?
 
 177
@@ -1172,7 +1172,7 @@ y consigan el anticuerpo!
 
 278
 00:20:14,860 --> 00:20:18,360
-HYOUGOROU, DE LA FLOR
+HANA NO HYOUGOROU
 LEGENDARIO JEFE DEL BAJO MUNDO
 
 279
@@ -1183,7 +1183,7 @@ FRUTA RYU RYU: ALOSAURIO
 
 280
 00:20:16,320 --> 00:20:18,360
-¡Hyougorou, de la Flor!
+¡Hana no Hyougorou!
 
 281
 00:20:20,490 --> 00:20:23,450
@@ -1348,15 +1348,15 @@ Eres una especie de leyenda, ¿eh?
 
 320
 00:23:14,460 --> 00:23:16,540
-¡Ittouryuu de la Flor!
+¡Hana no Ittouryuu!
 
 321
 00:23:31,060 --> 00:23:32,560
-¡Cabellera en llamas...
+¡Dohatsu...
 
 322
 00:23:40,270 --> 00:23:41,440
-...de furia sagrada!
+...ten!
 
 323
 00:23:52,910 --> 00:23:57,620
@@ -1496,7 +1496,7 @@ En el fondo de mi corazón sé que el País de Wa...
 
 356
 00:26:31,530 --> 00:26:33,360
-¡Phoenix Brand!
+¡Hououin!
 
 357
 00:26:40,910 --> 00:26:43,960
@@ -1630,7 +1630,7 @@ seguir adelante en mi lugar...
 
 388
 00:30:16,670 --> 00:30:19,420
-El hombre conocido como Hyougorou, de la Flor...
+El hombre conocido como Hana no Hyougorou...
 
 389
 00:30:23,180 --> 00:30:25,300

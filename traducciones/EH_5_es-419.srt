@@ -167,7 +167,7 @@ atacas sin pensar...
 
 42
 00:05:50,580 --> 00:05:51,750
-Teletransporte.
+Warp.
 
 43
 00:05:54,420 --> 00:05:56,920
@@ -184,7 +184,7 @@ Entendido.
 
 46
 00:06:03,090 --> 00:06:04,550
-Teletransporte.
+Warp.
 
 47
 00:06:15,270 --> 00:06:18,110
@@ -299,11 +299,11 @@ No dejaré que eso pase.
 
 73
 00:08:54,180 --> 00:08:56,470
-¡Black Vortex!
+¡Kurouzu!
 
 74
 00:08:58,230 --> 00:09:02,860
-¡El Emperador Barbanegra y Trafalgar Law
+¡El Yonkou Barbanegra y Trafalgar Law
 acaban de chocar en la Isla Winner del Nuevo Mundo!
 
 75
@@ -397,7 +397,7 @@ con su físico y su potencial,
 95
 00:10:33,070 --> 00:10:37,160
 se le permitió volver al mar
-como uno de los Siete Señores de la Guerra...
+como uno de los Shichibukai...
 
 96
 00:10:37,160 --> 00:10:41,580
@@ -410,7 +410,7 @@ a modificaciones corporales y clonación.
 
 98
 00:10:45,120 --> 00:10:48,880
-Lo de Señor de la Guerra y la clonación lo entiendo.
+Lo de Shichibukai y la clonación lo entiendo.
 
 99
 00:10:48,880 --> 00:10:50,210
@@ -437,7 +437,7 @@ para una cadena perpetua.
 104
 00:11:00,850 --> 00:11:03,890
 ¿Qué crímenes tan terribles
-cometió Kuma el Tirano...?
+cometió Boukun Kuma...?
 
 105
 00:11:08,810 --> 00:11:10,980
@@ -1367,11 +1367,11 @@ Estoy de acuerdo.
 
 332
 00:23:33,100 --> 00:23:35,940
-¡Lethal Green Star!
+¡Hissatsu: Midori Boshi!
 
 333
 00:23:35,940 --> 00:23:38,150
-¡Skull Bombgrass!
+¡Dokuro Bakuhatsu Sou!
 
 334
 00:23:43,440 --> 00:23:47,320
@@ -1448,7 +1448,7 @@ Radical...
 
 352
 00:24:43,880 --> 00:24:45,760
-¡Rayo!
+¡Beam!
 
 353
 00:24:55,890 --> 00:24:57,480

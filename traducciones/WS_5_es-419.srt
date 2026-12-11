@@ -275,7 +275,7 @@ Gomu Gomu no...
 
 65
 00:06:33,850 --> 00:06:36,660
-¡Letal...! ¡Estrella de Kétchup!
+¡Hissatsu...! ¡Ketchup Boshi!
 
 66
 00:06:37,200 --> 00:06:41,750
@@ -288,11 +288,11 @@ por tu enemigo? ¡Qué arrogante!
 
 68
 00:06:48,650 --> 00:06:50,720
-¡Estrella de Huevo Letal!
+¡Hissatsu: Tamago Boshi!
 
 69
 00:06:52,890 --> 00:06:55,140
-¡Estrella!
+¡Boshi!
 
 70
 00:06:57,980 --> 00:06:59,690
@@ -321,7 +321,7 @@ esa bocota abierta!
 
 76
 00:07:16,330 --> 00:07:18,750
-¡Estrella de Tabasco Letal!
+¡Hissatsu: Tabasco Boshi!
 
 77
 00:07:18,750 --> 00:07:21,710
@@ -361,7 +361,7 @@ Te aseguro que te venceré y me quedaré con el Merry,
 
 86
 00:07:43,270 --> 00:07:45,020
-¡Estrella de Pimienta Letal!
+¡Hissatsu: Kosho Boshi!
 
 87
 00:07:47,190 --> 00:07:48,990
@@ -386,7 +386,7 @@ Maldición. Apesta... me arde la boca...
 
 92
 00:08:12,500 --> 00:08:14,790
-¡Lluvia de Meteoros Shuriken Letal!
+¡Hissatsu: Shuriken Ryuuseigun!
 
 93
 00:08:58,680 --> 00:08:59,600
@@ -418,7 +418,7 @@ Supongo que los huevos taparon el olor.
 
 100
 00:09:22,600 --> 00:09:24,250
-¡Estrella de Fuego!
+¡Kaen Boshi!
 
 101
 00:09:37,010 --> 00:09:38,800
@@ -501,7 +501,7 @@ Llevas tus límites al máximo en cada batalla.
 
 120
 00:11:56,440 --> 00:11:57,730
-Letal...
+Hissatsu...
 
 121
 00:11:57,730 --> 00:11:59,150
@@ -513,7 +513,7 @@ Gomu Gomu no...
 
 123
 00:12:01,490 --> 00:12:03,700
-¡...Estrella Cactus Explosiva!
+¡...Haretsu Saboten Boshi!
 
 124
 00:12:10,410 --> 00:12:12,120
@@ -521,7 +521,7 @@ Gomu Gomu no...
 
 125
 00:12:14,300 --> 00:12:16,090
-¡Triple Estrella Explosiva!
+¡Sanren Kayaku Boshi!
 
 126
 00:12:30,560 --> 00:12:32,430

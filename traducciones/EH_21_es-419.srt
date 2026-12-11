@@ -508,7 +508,7 @@ estoy cayendo hacia el océano.
 
 125
 00:10:30,440 --> 00:10:33,820
-Joya Sagrada Yasakani.
+Yasakani no Magatama.
 
 126
 00:10:54,550 --> 00:10:55,930
@@ -516,8 +516,8 @@ Joya Sagrada Yasakani.
 
 127
 00:10:59,510 --> 00:11:01,430
-– Espada Sagrada Murakumo.
-– Espada Sagrada Murakumo.
+– Ama no Murakumo no Tsurugi.
+– Ama no Murakumo no Tsurugi.
 
 128
 00:11:22,700 --> 00:11:24,580
@@ -1037,7 +1037,7 @@ Papá...
 
 254
 00:22:16,310 --> 00:22:17,820
-¡Pierna Negra!
+¡Kuro Ashi!
 
 255
 00:22:18,570 --> 00:22:21,530
@@ -1202,7 +1202,7 @@ son...
 
 294
 00:27:14,860 --> 00:27:16,740
-¡los Cinco Ancianos!
+¡los Gorosei!
 
 295
 00:27:20,120 --> 00:27:21,290
@@ -1231,7 +1231,7 @@ que ir a un lugar más alto!
 
 301
 00:27:55,610 --> 00:28:00,700
-¡San Saturn de los Cinco Ancianos
+¡San Saturn, del Gorosei,
 desembarcará pronto en Egghead!
 
 302
@@ -1241,7 +1241,7 @@ tiene permitido contemplarlo!
 
 303
 00:28:06,660 --> 00:28:07,870
-¡¿Un Anciano?!
+¡¿Un miembro del Gorosei?!
 
 304
 00:28:07,870 --> 00:28:09,330
@@ -1249,7 +1249,7 @@ tiene permitido contemplarlo!
 
 305
 00:28:09,330 --> 00:28:13,920
-¡San Saturn de los Cinco Ancianos
+¡San Saturn, del Gorosei,
 desembarcará pronto en Egghead!
 
 306
@@ -1258,12 +1258,12 @@ desembarcará pronto en Egghead!
 
 307
 00:28:24,720 --> 00:28:28,480
-¡¿Los Cinco Ancianos?! ¡¿Uno de ellos
+¡¿Los Gorosei?! ¡¿Uno de ellos
 vino hasta la isla?!
 
 308
 00:28:28,480 --> 00:28:29,850
-¡¿"Cinco Ancianos"?!
+¡¿"Gorosei"?!
 
 309
 00:28:29,850 --> 00:28:31,520
@@ -1309,7 +1309,7 @@ Ha pasado tiempo...
 00:29:46,180 --> 00:29:50,140
 San Jaygarcia Saturn
 Dios Guerrero de la Ciencia y la Defensa
-Cinco Ancianos, máxima autoridad del Gobierno Mundial
+Gorosei, máxima autoridad del Gobierno Mundial
 
 320
 00:29:50,140 --> 00:29:52,350
