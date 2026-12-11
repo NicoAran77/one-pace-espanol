@@ -30,7 +30,7 @@ Yeah! Okay!
 They're huge! ♪
 
 8
-00:02:17,410 --> 00:02:19,160
+00:02:17,410 --> 00:02:19,830
 They sure are lively today...
 
 9
@@ -230,11 +230,11 @@ Huh? What's up, Vivi?
 Nami has a terrible fever!
 
 54
-00:04:59,150 --> 00:05:01,360
+00:04:58,780 --> 00:05:01,360
 Say what?! Nami has a what?!
 
 55
-00:05:19,420 --> 00:05:22,390
+00:05:19,260 --> 00:05:22,260
 Mr. 2 Bon Kurei!
 
 56
@@ -243,7 +243,7 @@ Sandy Island
 Kingdom of Alabasta
 
 57
-00:05:22,390 --> 00:05:24,510
+00:05:22,260 --> 00:05:24,510
 The Swanda is ready to set sail!
 
 58
@@ -462,7 +462,7 @@ don't happen every day!
 Her life may very well be at stake.
 
 107
-00:08:05,210 --> 00:08:10,390
+00:08:05,210 --> 00:08:08,840
 – Nami's gonna die?!
 – Don't die, Nami!
 
@@ -632,7 +632,7 @@ At this rate, blood will flow
 through the kingdom's streets.
 
 147
-00:10:10,210 --> 00:10:11,470
+00:10:10,210 --> 00:10:11,420
 It'll be an all-out war.
 
 148
@@ -1053,11 +1053,11 @@ What's what?
 Huh?
 
 243
-00:16:23,750 --> 00:16:25,760
+00:16:23,710 --> 00:16:25,760
 Hi. It sure is chilly today.
 
 244
-00:16:27,930 --> 00:16:29,430
+00:16:27,300 --> 00:16:29,430
 Yeah! It is chilly today!
 
 245
@@ -1357,7 +1357,7 @@ Why, you!
 Go flying!
 
 315
-00:21:15,460 --> 00:21:17,630
+00:21:15,560 --> 00:21:17,300
 Wapol...?
 
 316
@@ -1735,7 +1735,7 @@ So cold!
 It's a waterfall of melted snow.
 
 402
-00:27:06,400 --> 00:27:08,400
+00:27:06,400 --> 00:27:08,230
 We may be able to dock here.
 
 403
@@ -1799,8 +1799,8 @@ pirates are barred entry!
 
 417
 00:27:49,150 --> 00:27:53,690
-Raise anchor and leave,
-or we'll blow your ship to smithereens!
+Raise anchor and leave, or we'll
+blow your ship to smithereens!
 
 418
 00:27:55,030 --> 00:27:58,320
@@ -1825,5 +1825,5 @@ You did not just do that!
 – Bastard!
 
 423
-00:28:14,090 --> 00:28:17,090
+00:28:14,090 --> 00:28:17,050
 Vivi!

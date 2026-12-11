@@ -19,6 +19,7 @@ import re
 import shutil
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -141,40 +142,80 @@ def release_id(name):
     return f"{prefix}_{int(m.group(2))}" if prefix else None
 
 
-# Encabezado de cada grupo de descargas; el texto puede ir en un span interior.
-GROUP = (r'<span id="[^"]*"[^>]*>\s*(?:<span[^>]*>)?{}</span>(?:\s*<span[^>]*>[^<]*</span>)?'
-         r'\s*(?:</span>)?\s*<ul role="list"[^>]*>(.*?)</ul>')
+_SITE = {}
+
+
+def site_segments(locale):
+    """Arcos de onepace.net/<locale>/watch, leidos del JSON que la pagina trae incrustado."""
+    if locale not in _SITE:
+        page = fetch(f"https://onepace.net/{locale}/watch").decode("utf-8", "replace")
+        chunks = [json.loads(m.group(1)) for m in
+                  re.finditer(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', page)]
+        flight = "".join(chunks)
+        start = flight.find('{"data":{"timeline"')
+        if start < 0:
+            sys.exit(f"onepace.net/{locale}/watch cambio de formato: no se publica.")
+        data, _ = json.JSONDecoder().raw_decode(flight[start:])
+        _SITE[locale] = data["data"]["timeline"]["segments"]
+    return _SITE[locale]
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def resolve_go(href):
+    """/go/... de onepace.net redirige a Pixeldrain: devuelve la URL de destino."""
+    opener = urllib.request.build_opener(_NoRedirect)
+    for attempt in range(3):
+        try:
+            opener.open(urllib.request.Request("https://onepace.net" + href, headers=UA), timeout=30)
+            return None
+        except urllib.error.HTTPError as e:
+            if e.code in (301, 302, 303, 307, 308):
+                return e.headers.get("Location")
+            if e.code == 404:
+                return None
+        except Exception:
+            pass
+        time.sleep(2 * (attempt + 1))
+    return None
+
+
+def _defined(value):
+    return value not in (None, "$undefined")
 
 
 def parse_site():
-    page = fetch("https://onepace.net/es-419/watch").decode("utf-8", "replace")
     current = {}  # hash -> nombre publicado
-    for ih, dn in re.findall(r'btih:([0-9a-fA-F]{40})(?:&amp;|&)dn=([^"]+)"', page):
-        current[ih.lower()] = urllib.parse.unquote_plus(html.unescape(dn))
-    lists = {"sub": [], "dub": []}
-    groups = re.findall(
-        GROUP.format(r"(Subtitulos|Subtítulos|Doblaje) en espa[^<]*"),
-        page, re.S)
-    for label, body in groups:
-        kind = "dub" if label == "Doblaje" else "sub"
-        options = {}
-        for list_id, res in re.findall(
-                r'pixeldrain\.[a-z]+/l/([A-Za-z0-9]+)".*?<span[^>]*>(\d+)p</span>', body, re.S):
-            options[int(res)] = list_id
-        if options:
-            res = 1080 if 1080 in options else max(options)
-            lists[kind].append((res, options[res]))
-    # Listas en ingles, para los episodios que aun no tienen espanol.
-    english = fetch("https://onepace.net/en/watch").decode("utf-8", "replace")
-    lists["en"] = []
-    for body in re.findall(GROUP.format("English Subtitles[^<]*"), english, re.S):
-        options = {}
-        for list_id, res in re.findall(
-                r'pixeldrain\.[a-z]+/l/([A-Za-z0-9]+)".*?<span[^>]*>(\d+)p</span>', body, re.S):
-            options[int(res)] = list_id
-        if options:
-            res = 1080 if 1080 in options else max(options)
-            lists["en"].append((res, options[res]))
+    wanted = []  # (tipo, href de la lista de mejor resolucion)
+    for locale in ("es-419", "en"):
+        for seg in site_segments(locale):
+            for item in seg.get("downloads", []) + [d for p in seg.get("parts", []) for d in p.get("downloads", [])]:
+                m = re.search(r"btih:([0-9a-fA-F]{40})&dn=([^&]+)", item.get("magnetHref") or "")
+                if m:
+                    current[m.group(1).lower()] = urllib.parse.unquote_plus(m.group(2))
+            for group in seg.get("playlistGroups", []):
+                sub, dub = group.get("sub"), group.get("dub")
+                if locale == "es-419" and dub == "es-419":
+                    kind = "dub"
+                elif locale == "es-419" and sub == "es-419" and dub == "ja":
+                    kind = "sub"
+                elif locale == "en" and sub == "en" and dub == "ja" and not _defined(group.get("cut")):
+                    kind = "en"
+                else:
+                    continue
+                items = sorted(group.get("items", []), key=lambda x: x.get("resolution", 0))
+                best = next((x for x in items if x.get("resolution") == 1080), items[-1] if items else None)
+                if best:
+                    wanted.append((kind, best["resolution"], best["href"]))
+    lists = {"sub": [], "dub": [], "en": []}
+    with cf.ThreadPoolExecutor(6) as pool:
+        for (kind, res, _), target in zip(wanted, pool.map(lambda w: resolve_go(w[2]), wanted)):
+            m = re.search(r"pixeldrain\.[a-z]+/l/([A-Za-z0-9]+)", target or "")
+            if m and (res, m.group(1)) not in lists[kind]:
+                lists[kind].append((res, m.group(1)))
     return current, lists
 
 
@@ -192,6 +233,28 @@ def parse_pixeldrain(lists):
                 vid = release_id(f["name"])
                 if vid and f.get("mime_type", "").startswith("video/"):
                     found[kind][vid] = {"id": f["id"], "res": res}
+    return found
+
+
+def previous_pixeldrain(out):
+    """Videos de Pixeldrain de la version publicada, por tipo y episodio."""
+    groups = {"onepace-es-sub": "sub", "onepace-es-dub": "dub", "onepace-en-sub": "en"}
+    found = {"sub": {}, "dub": {}, "en": {}}
+    folder = os.path.join(out, "stream", "series")
+    if not os.path.isdir(folder):
+        return found
+    for name in os.listdir(folder):
+        if not name.startswith(PREFIX) or not name.endswith(".json"):
+            continue
+        with open(os.path.join(folder, name), encoding="utf-8") as f:
+            streams = json.load(f).get("streams", [])
+        vid = name[len(PREFIX):-len(".json")]
+        for s in streams:
+            kind = groups.get(s.get("behaviorHints", {}).get("bingeGroup"))
+            m = re.search(r"pixeldrain\.[a-z]+/api/file/([A-Za-z0-9]+)", s.get("url", ""))
+            res = re.search(r"(\d{3,4})p", s.get("name", ""))
+            if kind and m:
+                found[kind][vid] = {"id": m.group(1), "res": int(res.group(1)) if res else 1080}
     return found
 
 
@@ -342,49 +405,24 @@ def spanish_files(subs_repo):
     return found
 
 
-def read_site_page(locale, duration, anime, manga):
-    """Devuelve (titulos por id en orden, arcos en orden) de una pagina de onepace.net."""
-    page = fetch(f"https://onepace.net/{locale}/watch").decode("utf-8", "replace")
-    page = re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>", "", page, flags=re.S)
-    found = [(html.unescape(m.group(1)).strip(), m.start()) for m in re.finditer(r">([^<]+)<", page)]
-    found = [x for x in found if x[0] and x[0] not in ("·", "•")]
-    tokens = [x[0] for x in found]
-    titles, arcs, current_arc = {}, [], None
-    for i, token in enumerate(tokens):
-        if token != duration:
-            continue
-        k = i - 1
-        while k > 0 and i - k < 12 and tokens[k] != anime:
-            k -= 1
-        start = k if tokens[k] == anime else i
-        if tokens[start - 2] == manga:
-            start -= 2
-        elif tokens[start - 3] == manga:
-            start -= 3
-        title = tokens[start - 1]
-        if tokens[start - 2] == ":" and tokens[start - 3].isdigit():
-            titles[(len(arcs) - 1, int(tokens[start - 3]))] = title
-        elif tokens[start - 2] != "Special:" and tokens[start - 2] != "Especial:":
-            images = re.findall(r"url=%2F_next%2Fstatic%2Fmedia%2F([^&\"]+?\.(?:jpe?g|png|webp))", page[:found[i][1]])
-            image = f"https://onepace.net/_next/static/media/{urllib.parse.unquote(images[-1])}" if images else None
-            arcs.append({"name": title, "description": tokens[i + 2], "image": image})
-    return titles, arcs
-
-
 def site_arcs():
     """Titulos oficiales por id y arcos con nombre, imagen y descripcion en espanol."""
-    english, arcs = read_site_page("en", "Duration", "Covered anime episodes", "Covered manga chapters")
-    _, spanish = read_site_page("es-419", "Duración", "Episodios del anime incluidos", "Episodios del manga incluidos")
-    if len(spanish) == len(arcs):
-        for arc, translated in zip(arcs, spanish):
-            arc["description"] = translated["description"]
-    titles = {}
-    for (index, number), title in english.items():
-        prefix = ARC_BY_NORM.get(norm(arcs[index]["name"]))
-        if prefix and title != "Untitled":
-            titles[f"{prefix}_{number}"] = title
-    for arc in arcs:
-        arc["prefix"] = ARC_BY_NORM.get(norm(arc["name"]))
+    english, spanish = site_segments("en"), site_segments("es-419")
+    by_slug = {s["slug"]: s for s in spanish}
+    titles, arcs = {}, []
+    for seg in english:
+        if seg.get("special"):
+            continue
+        prefix = ARC_BY_NORM.get(norm(seg["title"]))
+        translated = by_slug.get(seg["slug"], seg)
+        backdrops = seg.get("backdrops") or translated.get("backdrops") or []
+        image = f"https://onepace.net{backdrops[0]['src']}" if backdrops else None
+        description = translated.get("description") if _defined(translated.get("description")) else seg.get("description")
+        arcs.append({"name": seg["title"], "description": description if _defined(description) else "",
+                     "image": image, "prefix": prefix})
+        for part in seg.get("parts", []):
+            if prefix and not part.get("special") and isinstance(part.get("part"), int) and _defined(part.get("title")):
+                titles[f"{prefix}_{part['part']}"] = part["title"]
     return titles, arcs
 
 
@@ -505,6 +543,15 @@ def main(subs_repo, out):
     fedew_meta, fedew_streams = load_addon(*FEDEW)
     current, lists = parse_site()
     pixeldrain = parse_pixeldrain(lists)
+    # Los enlaces /go de onepace.net pueden pedir una verificacion de navegador:
+    # si una lista no se pudo leer, se conservan los videos ya publicados.
+    previous = previous_pixeldrain(out)
+    reused = 0
+    for kind, items in previous.items():
+        for vid, item in items.items():
+            if vid not in pixeldrain[kind]:
+                pixeldrain[kind][vid] = item
+                reused += 1
     es_files = spanish_files(subs_repo)
     english = english_starts(subs_repo)
     titles, site_arc_list = site_arcs()
@@ -589,8 +636,8 @@ def main(subs_repo, out):
         entry.setdefault("released", "2013-01-01T00:00:00.000Z")
         published.append(entry)
 
-    if len(lists["sub"]) < 20 or len(lists["en"]) < 20:
-        sys.exit(f"onepace.net cambio de formato ({len(lists['sub'])} listas en espanol, {len(lists['en'])} en ingles): no se publica.")
+    if len(pixeldrain["sub"]) < 300 or len(pixeldrain["en"]) < 40:
+        sys.exit(f"Pocos videos de Pixeldrain ({len(pixeldrain['sub'])} en espanol, {len(pixeldrain['en'])} en ingles): no se publica.")
     if len(published) < MIN_EPISODES or with_es < MIN_SPANISH:
         sys.exit(f"Resultado sospechoso ({len(published)} episodios, {with_es} en espanol): no se publica.")
 
@@ -627,7 +674,7 @@ def main(subs_repo, out):
     write_json(out, "catalog/series/onepace-es.json", {"metas": [
         {k: meta[k] for k in ("id", "type", "name", "poster", "background", "logo", "description", "genres")}]})
     write_json(out, "manifest.json", {
-        "id": "io.github.nicoaran77.onepace.es", "version": "1.3.2",
+        "id": "io.github.nicoaran77.onepace.es", "version": "1.3.3",
         "name": "One Pace en español",
         "description": "One Pace por sagas, con subtítulos oficiales en español y doblaje latino cuando existen. "
                        "Ve a Descubrir → Series → One Pace en español.",
@@ -641,7 +688,7 @@ def main(subs_repo, out):
     summary = {
         "episodios": len(published), "con_espanol": with_es, "con_pixeldrain": with_pixeldrain,
         "pixeldrain_sub": len(pixeldrain["sub"]), "pixeldrain_dub": len(pixeldrain["dub"]),
-        "listas_sub": len(lists["sub"]), "listas_dub": len(lists["dub"]),
+        "listas_sub": len(lists["sub"]), "listas_dub": len(lists["dub"]), "listas_en": len(lists["en"]), "pixeldrain_reutilizados": reused,
         "torrents_site": len(current), **report,
     }
     with open(os.path.join(out, "report.json"), "w", encoding="utf-8", newline="\n") as f:

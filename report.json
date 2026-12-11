@@ -1,12 +1,14 @@
 {
   "episodios": 475,
-  "con_espanol": 408,
+  "con_espanol": 409,
   "con_pixeldrain": 407,
   "pixeldrain_sub": 402,
   "pixeldrain_dub": 52,
-  "listas_sub": 34,
-  "listas_dub": 12,
-  "torrents_site": 258,
+  "listas_sub": 7,
+  "listas_dub": 2,
+  "listas_en": 0,
+  "pixeldrain_reutilizados": 482,
+  "torrents_site": 273,
   "desincronizados": [
     "RO_4 es-419: 0.29",
     "OR_1 es-419: 0.30",
@@ -23,7 +25,7 @@
     "FI_1 es-419: 0.32",
     "FI_2 es-419: 0.31",
     "FI_3 es-419: 0.29",
-    "WA_2 es-419: 0.21",
+    "WA_2 es-419: 0.26",
     "WA_3 es-419: 0.19",
     "WA_4 es-419: 0.15"
   ],
@@ -46,9 +48,9 @@
     "AR_9 es-419",
     "AR_10 es-419",
     "BUGGYS_CREW_1 es-419",
-    "LO_1 es",
-    "LO_2 es",
-    "LO_3 es",
+    "LO_1 es-419",
+    "LO_2 es-419",
+    "LO_3 es-419",
     "RM_1 es-419",
     "RM_2 es-419",
     "COVER_KOBYMEPPO_1 es-419",
@@ -87,7 +89,6 @@
     "WA_86"
   ],
   "solo_ingles": [
-    "LI_5",
     "LR_0",
     "LR_1",
     "LR_2",
