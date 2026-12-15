@@ -1,13 +1,13 @@
 {
   "episodios": 475,
-  "con_espanol": 463,
+  "con_espanol": 464,
   "con_pixeldrain": 407,
   "pixeldrain_sub": 402,
   "pixeldrain_dub": 52,
-  "listas_sub": 13,
-  "listas_dub": 7,
+  "listas_sub": 11,
+  "listas_dub": 9,
   "listas_en": 0,
-  "pixeldrain_reutilizados": 440,
+  "pixeldrain_reutilizados": 432,
   "torrents_site": 273,
   "traducidos": [
     "LR_0",
@@ -41,19 +41,21 @@
     "WA_52",
     "WA_53",
     "WA_54",
-    "WA_55",
     "EH_5",
     "EH_6",
     "EH_7",
+    "EH_8",
     "EH_9",
     "EH_10",
     "EH_11",
     "EH_12",
+    "EH_13",
     "EH_14",
     "EH_15",
     "EH_16",
     "EH_17",
     "EH_18",
+    "EH_19",
     "WA_56",
     "WA_57",
     "WA_58",
@@ -62,14 +64,12 @@
     "WA_61",
     "WA_63",
     "EH_20",
-    "EH_21",
     "EH_22"
   ],
   "traduccion_desfasada": [
-    "EH_8",
-    "EH_13",
-    "EH_19",
-    "WA_62"
+    "WA_55",
+    "WA_62",
+    "EH_21"
   ],
   "desincronizados": [
     "RO_4 es-419: 0.29",
@@ -87,7 +87,7 @@
     "FI_1 es-419: 0.32",
     "FI_2 es-419: 0.31",
     "FI_3 es-419: 0.29",
-    "WA_2 es-419: 0.26",
+    "WA_2 es-419: 0.21",
     "WA_3 es-419: 0.19",
     "WA_4 es-419: 0.15"
   ],
@@ -159,10 +159,9 @@
     "LR_6",
     "PEN_5",
     "PEN_6",
-    "EH_8",
-    "EH_13",
-    "EH_19",
-    "WA_62"
+    "WA_55",
+    "WA_62",
+    "EH_21"
   ],
   "sin_ingles": []
 }
