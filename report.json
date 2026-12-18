@@ -4,10 +4,10 @@
   "con_pixeldrain": 407,
   "pixeldrain_sub": 402,
   "pixeldrain_dub": 52,
-  "listas_sub": 13,
-  "listas_dub": 7,
+  "listas_sub": 12,
+  "listas_dub": 8,
   "listas_en": 0,
-  "pixeldrain_reutilizados": 348,
+  "pixeldrain_reutilizados": 418,
   "torrents_site": 273,
   "traducidos": [
     "LR_0",
@@ -35,16 +35,15 @@
     "WA_46",
     "WA_47",
     "WA_48",
-    "WA_49",
     "WA_50",
     "WA_51",
     "WA_52",
     "WA_53",
     "WA_54",
+    "WA_55",
     "EH_5",
     "EH_6",
     "EH_7",
-    "EH_8",
     "EH_9",
     "EH_10",
     "EH_11",
@@ -64,12 +63,13 @@
     "WA_61",
     "WA_63",
     "EH_20",
+    "EH_21",
     "EH_22"
   ],
   "traduccion_desfasada": [
-    "WA_55",
-    "WA_62",
-    "EH_21"
+    "WA_49",
+    "EH_8",
+    "WA_62"
   ],
   "desincronizados": [
     "RO_4 es-419: 0.29",
@@ -77,7 +77,7 @@
     "OR_2 es-419: 0.28",
     "BA_1 es-419: 0.36",
     "BA_2 es-419: 0.32",
-    "BA_3 es-419: 0.30",
+    "BA_3 es-419: 0.31",
     "BA_4 es-419: 0.26",
     "BA_5 es-419: 0.25",
     "BA_7 es-419: 0.22",
@@ -159,9 +159,9 @@
     "LR_6",
     "PEN_5",
     "PEN_6",
-    "WA_55",
-    "WA_62",
-    "EH_21"
+    "WA_49",
+    "EH_8",
+    "WA_62"
   ],
   "sin_ingles": []
 }
