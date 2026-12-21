@@ -1,14 +1,14 @@
 {
-  "episodios": 475,
+  "episodios": 476,
   "con_espanol": 464,
   "con_pixeldrain": 407,
   "pixeldrain_sub": 402,
   "pixeldrain_dub": 52,
-  "listas_sub": 13,
-  "listas_dub": 7,
+  "listas_sub": 12,
+  "listas_dub": 8,
   "listas_en": 0,
   "pixeldrain_reutilizados": 445,
-  "torrents_site": 273,
+  "torrents_site": 275,
   "traducidos": [
     "LR_0",
     "WS_1",
@@ -161,7 +161,10 @@
     "PEN_6",
     "WA_49",
     "WA_55",
-    "WA_62"
+    "WA_62",
+    "EH_23"
   ],
-  "sin_ingles": []
+  "sin_ingles": [
+    "EH_23"
+  ]
 }
